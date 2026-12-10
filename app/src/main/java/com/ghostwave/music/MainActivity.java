@@ -10,6 +10,9 @@ import android.content.pm.PackageManager;
 import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.graphics.Color;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaMetadataRetriever;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.provider.MediaStore;
@@ -21,7 +24,7 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import android.widget.ImageView;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -42,7 +45,8 @@ public class MainActivity extends Activity {
     private TextView favoritesStatus;
     private TextView miniSongTitle;
     private TextView miniSongArtist;
-
+private ImageView albumCover;
+private ImageView miniSongCover;
     private Button playPause;
     private Button miniPlayPause;
 
@@ -52,7 +56,39 @@ public class MainActivity extends Activity {
     private View libraryScreen;
     private View playerScreen;
     private View miniPlayer;
+private void updateAlbumCover(Uri songUri) {
+    MediaMetadataRetriever retriever = new MediaMetadataRetriever();
 
+    try {
+        retriever.setDataSource(this, songUri);
+
+        byte[] artwork = retriever.getEmbeddedPicture();
+
+        if (artwork != null) {
+            Bitmap bitmap = BitmapFactory.decodeByteArray(
+                    artwork, 0, artwork.length
+            );
+
+            if (bitmap != null) {
+                albumCover.setImageBitmap(bitmap);
+                miniSongCover.setImageBitmap(bitmap);
+                return;
+            }
+        }
+
+        albumCover.setImageDrawable(null);
+        miniSongCover.setImageDrawable(null);
+
+    } catch (Exception e) {
+        albumCover.setImageDrawable(null);
+        miniSongCover.setImageDrawable(null);
+    } finally {
+        try {
+            retriever.release();
+        } catch (Exception ignored) {
+        }
+    }
+}
     private SharedPreferences preferences;
 
     private int currentSong = 0;
@@ -74,7 +110,8 @@ public class MainActivity extends Activity {
         favoritesStatus = findViewById(R.id.favoritesStatus);
         miniSongTitle = findViewById(R.id.miniSongTitle);
         miniSongArtist = findViewById(R.id.miniSongArtist);
-
+albumCover = findViewById(R.id.albumCover);
+miniSongCover = findViewById(R.id.miniSongCover);
         playPause = findViewById(R.id.playPause);
         miniPlayPause = findViewById(R.id.miniPlayPause);
 
@@ -347,6 +384,7 @@ public class MainActivity extends Activity {
 
         try {
             player = new MediaPlayer();
+updateAlbumCover(songs.get(currentSong));
             player.setDataSource(this, songs.get(currentSong));
 
             player.setOnPreparedListener(mp -> {
@@ -433,3 +471,4 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 }
+

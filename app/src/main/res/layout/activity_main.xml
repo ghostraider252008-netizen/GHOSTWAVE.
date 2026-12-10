@@ -3,6 +3,7 @@
     android:layout_height="match_parent"
     android:background="@color/background">
 
+
     <!-- BIBLIOTECA -->
     <LinearLayout
         android:id="@+id/libraryScreen"
@@ -83,15 +84,13 @@
             android:background="@drawable/bg_card"
             android:visibility="gone">
 
-            <TextView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:gravity="center"
-                android:text="♫"
-                android:textColor="@color/red"
-                android:textSize="28sp"
-                android:background="@drawable/bg_cover"/>
-
+<ImageView
+    android:id="@+id/miniSongCover"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:scaleType="centerCrop"
+    android:background="@drawable/bg_cover"
+    android:contentDescription="Portada de canción"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -180,17 +179,14 @@
             android:textSize="110sp"
             android:background="@drawable/bg_cover"/>
 
-        <TextView
-            android:id="@+id/selectedSong"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
-            android:text="Ninguna canción seleccionada"
-            android:textColor="@color/white"
-            android:textSize="21sp"
-            android:textStyle="bold"
-            android:gravity="center"/>
-
+<ImageView
+    android:id="@+id/albumCover"
+    android:layout_width="230dp"
+    android:layout_height="230dp"
+    android:layout_marginTop="35dp"
+    android:scaleType="centerCrop"
+    android:background="@drawable/bg_cover"
+    android:contentDescription="Portada del álbum"/>
         <TextView
             android:id="@+id/musicStatus"
             android:layout_width="match_parent"
