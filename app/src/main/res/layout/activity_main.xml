@@ -82,6 +82,24 @@
                 android:textSize="14sp"
                 android:gravity="center"/>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:text="MI BIBLIOTECA 🎵"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+
+            <ListView
+                android:id="@+id/musicList"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/background"
+                android:divider="#333344"
+                android:dividerHeight="1dp"/>
+
             <Button
                 android:id="@+id/selectMusic"
                 android:layout_width="match_parent"
