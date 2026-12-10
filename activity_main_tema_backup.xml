@@ -1,0 +1,335 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+
+    <!-- BIBLIOTECA -->
+    <LinearLayout
+        android:id="@+id/libraryScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="GHOSTWAVE"
+                android:textColor="@color/white"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"/>
+
+            <Button
+                android:id="@+id/settingsButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:text="⚙"
+                android:textSize="22sp"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_button_secondary"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MUSIC BEYOND LIMITS."
+            android:textColor="@color/red"
+            android:textSize="11sp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/searchMusic"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="25dp"
+            android:hint="⌕   Buscar canciones o artistas..."
+            android:textColor="@color/white"
+            android:textColorHint="@color/gray"
+            android:singleLine="true"
+            android:padding="16dp"
+            android:background="@drawable/bg_search"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="MI BIBLIOTECA"
+            android:textColor="@color/white"
+            android:textSize="21sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/favoritesStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:padding="16dp"
+            android:text="♡ MIS FAVORITOS · TOCA PARA VER"
+            android:textColor="@color/red"
+            android:textSize="13sp"
+            android:background="@drawable/bg_card"/>
+
+        <ListView
+            android:id="@+id/musicList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="15dp"
+            android:padding="5dp"
+            android:background="@drawable/bg_card"
+            android:divider="#29232A"
+            android:dividerHeight="1dp"/>
+
+        <!-- MINI REPRODUCTOR -->
+        <LinearLayout
+            android:id="@+id/miniPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="12dp"
+            android:background="@drawable/bg_card"
+            android:visibility="gone">
+
+<ImageView
+    android:id="@+id/miniSongCover"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:scaleType="centerCrop"
+    android:background="@drawable/bg_cover"
+    android:contentDescription="Portada de canción"/>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingStart="12dp">
+
+                <TextView
+                    android:id="@+id/miniSongTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Ninguna canción"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:maxLines="1"/>
+
+                <TextView
+                    android:id="@+id/miniSongArtist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="GHOSTWAVE"
+                    android:textColor="@color/gray"
+                    android:textSize="12sp"
+                    android:maxLines="1"/>
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/miniPlayPause"
+                android:layout_width="52dp"
+                android:layout_height="48dp"
+                android:text="▶"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_button"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="GHOSTWAVE • MUSIC BEYOND LIMITS"
+            android:textColor="@color/gray"
+            android:textSize="10sp"/>
+
+    </LinearLayout>
+
+    <!-- REPRODUCTOR COMPLETO -->
+    <LinearLayout
+        android:id="@+id/playerScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/backToLibrary"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="25dp"
+            android:gravity="center_vertical"
+            android:text="‹   VOLVER A MI BIBLIOTECA"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:background="@drawable/bg_button_secondary"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="NOW PLAYING"
+            android:textColor="@color/red"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:gravity="center"/>
+
+<ImageView
+    android:id="@+id/albumCover"
+    android:layout_width="230dp"
+    android:layout_height="230dp"
+    android:layout_marginTop="35dp"
+    android:scaleType="centerCrop"
+    android:background="@drawable/bg_cover"
+    android:contentDescription="Portada del álbum"/>
+        <TextView
+            android:id="@+id/selectedSong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Ninguna canción"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:maxLines="2"/>
+
+        <TextView
+            android:id="@+id/musicStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Tu música. Tu mundo."
+            android:textColor="@color/gray"
+            android:textSize="14sp"
+            android:gravity="center"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="35dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/previousMusic"
+                android:layout_width="65dp"
+                android:layout_height="52dp"
+                android:text="|◀"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_button_secondary"/>
+
+            <Button
+                android:id="@+id/playPause"
+                android:layout_width="76dp"
+                android:layout_height="58dp"
+                android:layout_marginStart="18dp"
+                android:layout_marginEnd="18dp"
+                android:text="▶"
+                android:textColor="@color/white"
+                android:textSize="23sp"
+                android:background="@drawable/bg_button"/>
+
+            <Button
+                android:id="@+id/nextMusic"
+                android:layout_width="65dp"
+                android:layout_height="52dp"
+                android:text="▶|"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_button_secondary"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+    <!-- PANTALLA DE AJUSTES -->
+    <LinearLayout
+        android:id="@+id/settingsScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:background="@color/background"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/backFromSettings"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="‹  VOLVER A BIBLIOTECA"
+            android:textColor="@color/white"
+            android:background="@drawable/bg_button_secondary"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="AJUSTES"
+            android:textColor="@color/white"
+            android:textSize="28sp"
+            android:textStyle="bold"/>
+
+        <Button
+            android:id="@+id/openTheme"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="25dp"
+            android:text="🎨  TEMA"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:background="@drawable/bg_button_secondary"/>
+
+    </LinearLayout>
+
+    <!-- PANTALLA DE TEMA -->
+    <LinearLayout
+        android:id="@+id/themeScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:background="@color/background"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/backFromTheme"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="‹  VOLVER A AJUSTES"
+            android:textColor="@color/white"
+            android:background="@drawable/bg_button_secondary"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="PERSONALIZAR TEMA"
+            android:textColor="@color/white"
+            android:textSize="25sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Personaliza el aspecto de GHOSTWAVE."
+            android:textColor="@color/white"
+            android:textSize="14sp"/>
+
+    </LinearLayout>
+
+</FrameLayout>

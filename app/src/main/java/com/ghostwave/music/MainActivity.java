@@ -8,6 +8,7 @@ import android.Manifest;
 import android.content.ContentUris;
 import android.content.pm.PackageManager;
 import android.content.SharedPreferences;
+import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Bitmap;
@@ -49,6 +50,10 @@ private ImageView albumCover;
 private ImageView miniSongCover;
     private Button playPause;
     private Button miniPlayPause;
+    private Button settingsButton;
+    private Button chooseBackground;
+    private ImageView themePreview;
+    private static final int PICK_BACKGROUND = 1001;
 
     private ListView musicList;
     private EditText searchMusic;
@@ -114,6 +119,43 @@ albumCover = findViewById(R.id.albumCover);
 miniSongCover = findViewById(R.id.miniSongCover);
         playPause = findViewById(R.id.playPause);
         miniPlayPause = findViewById(R.id.miniPlayPause);
+        settingsButton = findViewById(R.id.settingsButton);
+        View settingsScreen = findViewById(R.id.settingsScreen);
+        View themeScreen = findViewById(R.id.themeScreen);
+        Button backFromSettings = findViewById(R.id.backFromSettings);
+        Button openTheme = findViewById(R.id.openTheme);
+        Button backFromTheme = findViewById(R.id.backFromTheme);
+
+        chooseBackground = findViewById(R.id.chooseBackground);
+        themePreview = findViewById(R.id.themePreview);
+
+        chooseBackground.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.setType("image/*");
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            startActivityForResult(intent, PICK_BACKGROUND);
+        });
+
+        settingsButton.setOnClickListener(v -> {
+            libraryScreen.setVisibility(View.GONE);
+            settingsScreen.setVisibility(View.VISIBLE);
+        });
+
+        backFromSettings.setOnClickListener(v -> {
+            settingsScreen.setVisibility(View.GONE);
+            libraryScreen.setVisibility(View.VISIBLE);
+        });
+
+        openTheme.setOnClickListener(v -> {
+            settingsScreen.setVisibility(View.GONE);
+            themeScreen.setVisibility(View.VISIBLE);
+        });
+
+        backFromTheme.setOnClickListener(v -> {
+            themeScreen.setVisibility(View.GONE);
+            settingsScreen.setVisibility(View.VISIBLE);
+        });
+
 
         musicList = findViewById(R.id.musicList);
         searchMusic = findViewById(R.id.searchMusic);
@@ -453,6 +495,36 @@ updateAlbumCover(songs.get(currentSong));
         if (player != null) {
             player.release();
             player = null;
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == PICK_BACKGROUND && resultCode == RESULT_OK
+                && data != null && data.getData() != null) {
+
+            Uri imageUri = data.getData();
+
+            try {
+                getContentResolver().takePersistableUriPermission(
+                        imageUri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                );
+
+                themePreview.setImageURI(imageUri);
+                themePreview.setVisibility(View.VISIBLE);
+
+                getSharedPreferences("ghostwave_data", MODE_PRIVATE)
+                        .edit()
+                        .putString("theme_background", imageUri.toString())
+                        .apply();
+
+            } catch (Exception e) {
+                Toast.makeText(this, "No se pudo cargar la imagen",
+                        Toast.LENGTH_SHORT).show();
+            }
         }
     }
 

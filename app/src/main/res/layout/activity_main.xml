@@ -12,14 +12,32 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="GHOSTWAVE"
-            android:textColor="@color/white"
-            android:textSize="30sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.08"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="GHOSTWAVE"
+                android:textColor="@color/white"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"/>
+
+            <Button
+                android:id="@+id/settingsButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:text="⚙"
+                android:textSize="22sp"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_button_secondary"/>
+
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
@@ -236,5 +254,105 @@
         </LinearLayout>
 
     </LinearLayout>
+
+
+    <!-- PANTALLA DE AJUSTES -->
+    <LinearLayout
+        android:id="@+id/settingsScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:background="@color/background"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/backFromSettings"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="‹  VOLVER A BIBLIOTECA"
+            android:textColor="@color/white"
+            android:background="@drawable/bg_button_secondary"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="AJUSTES"
+            android:textColor="@color/white"
+            android:textSize="28sp"
+            android:textStyle="bold"/>
+
+        <Button
+            android:id="@+id/openTheme"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="25dp"
+            android:text="🎨  TEMA"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:background="@drawable/bg_button_secondary"/>
+
+    </LinearLayout>
+
+    <!-- PANTALLA DE TEMA -->
+    <ScrollView
+        android:id="@+id/themeScreen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:background="@color/background"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <Button
+                android:id="@+id/backFromTheme"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="‹  VOLVER A AJUSTES"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_button_secondary"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:text="PERSONALIZAR TEMA"
+                android:textColor="@color/white"
+                android:textSize="25sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Personaliza el aspecto de GHOSTWAVE."
+                android:textColor="@color/white"
+                android:textSize="14sp"/>
+
+            <Button
+                android:id="@+id/chooseBackground"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="25dp"
+                android:text="🖼  ELEGIR FONDO"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_button_secondary"/>
+
+            <ImageView
+                android:id="@+id/themePreview"
+                android:layout_width="match_parent"
+                android:layout_height="190dp"
+                android:layout_marginTop="18dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+    </ScrollView>
 
 </FrameLayout>
