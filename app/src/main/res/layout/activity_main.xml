@@ -169,16 +169,6 @@
             android:textStyle="bold"
             android:gravity="center"/>
 
-        <TextView
-            android:layout_width="230dp"
-            android:layout_height="230dp"
-            android:layout_marginTop="35dp"
-            android:gravity="center"
-            android:text="♫"
-            android:textColor="@color/red"
-            android:textSize="110sp"
-            android:background="@drawable/bg_cover"/>
-
 <ImageView
     android:id="@+id/albumCover"
     android:layout_width="230dp"
@@ -187,6 +177,18 @@
     android:scaleType="centerCrop"
     android:background="@drawable/bg_cover"
     android:contentDescription="Portada del álbum"/>
+        <TextView
+            android:id="@+id/selectedSong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Ninguna canción"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:maxLines="2"/>
+
         <TextView
             android:id="@+id/musicStatus"
             android:layout_width="match_parent"
