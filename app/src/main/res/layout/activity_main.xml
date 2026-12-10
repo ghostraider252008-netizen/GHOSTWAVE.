@@ -15,7 +15,7 @@
             android:layout_height="wrap_content"
             android:text="GHOSTWAVE"
             android:textColor="@color/white"
-            android:textSize="28sp"
+            android:textSize="30sp"
             android:textStyle="bold"/>
 
         <TextView
@@ -30,7 +30,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="25dp"
-            android:hint="Buscar canciones o artistas..."
+            android:hint="Buscar canciones..."
             android:textColor="@color/white"
             android:textColorHint="@color/gray"
             android:singleLine="true"
@@ -41,27 +41,96 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="30dp"
-            android:text="Descubre música"
+            android:text="REPRODUCTOR"
             android:textColor="@color/white"
             android:textSize="22sp"
             android:textStyle="bold"/>
 
-        <TextView
-            android:id="@+id/musicStatus"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
-            android:padding="18dp"
-            android:background="@color/surface"
-            android:text="Tu mundo musical comienza aquí 🎧"
-            android:textColor="@color/white"
-            android:textSize="16sp"/>
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="22dp"
+            android:background="@color/surface">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🎧"
+                android:textSize="65sp"/>
+
+            <TextView
+                android:id="@+id/selectedSong"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Ninguna canción seleccionada"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+            <TextView
+                android:id="@+id/musicStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Tu música. Tu mundo."
+                android:textColor="@color/gray"
+                android:textSize="14sp"
+                android:gravity="center"/>
+
+            <Button
+                android:id="@+id/selectMusic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="＋ Elegir canciones"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/purple"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/previousMusic"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="|◀"
+                    android:textColor="@color/white"
+                    android:backgroundTint="@color/purple"/>
+
+                <Button
+                    android:id="@+id/playPause"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:text="▶"
+                    android:textColor="@color/white"
+                    android:backgroundTint="@color/purple"/>
+
+                <Button
+                    android:id="@+id/nextMusic"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="▶|"
+                    android:textColor="@color/white"
+                    android:backgroundTint="@color/purple"/>
+            </LinearLayout>
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="30dp"
-            android:text="Tus favoritos ❤️"
+            android:text="TUS FAVORITOS ❤️"
             android:textColor="@color/white"
             android:textSize="21sp"
             android:textStyle="bold"/>
