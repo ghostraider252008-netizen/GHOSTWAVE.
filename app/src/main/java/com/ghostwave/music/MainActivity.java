@@ -1,3 +1,4 @@
+
 package com.ghostwave.music;
 
 import android.app.Activity;
@@ -34,20 +35,27 @@ public class MainActivity extends Activity {
     private final ArrayList<String> songNames = new ArrayList<>();
     private final ArrayList<Uri> visibleSongs = new ArrayList<>();
     private final ArrayList<String> visibleNames = new ArrayList<>();
-
     private final Set<String> favorites = new HashSet<>();
 
     private TextView selectedSong;
     private TextView musicStatus;
     private TextView favoritesStatus;
+    private TextView miniSongTitle;
+    private TextView miniSongArtist;
+
     private Button playPause;
+    private Button miniPlayPause;
+
     private ListView musicList;
     private EditText searchMusic;
+
+    private View libraryScreen;
+    private View playerScreen;
+    private View miniPlayer;
 
     private SharedPreferences preferences;
 
     private int currentSong = 0;
-    private int currentVisibleSong = -1;
     private boolean showingFavorites = false;
 
     private static final int AUDIO_PERMISSION = 200;
@@ -57,30 +65,43 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        libraryScreen = findViewById(R.id.libraryScreen);
+        playerScreen = findViewById(R.id.playerScreen);
+        miniPlayer = findViewById(R.id.miniPlayer);
+
         selectedSong = findViewById(R.id.selectedSong);
         musicStatus = findViewById(R.id.musicStatus);
+        favoritesStatus = findViewById(R.id.favoritesStatus);
+        miniSongTitle = findViewById(R.id.miniSongTitle);
+        miniSongArtist = findViewById(R.id.miniSongArtist);
+
         playPause = findViewById(R.id.playPause);
+        miniPlayPause = findViewById(R.id.miniPlayPause);
+
         musicList = findViewById(R.id.musicList);
         searchMusic = findViewById(R.id.searchMusic);
-        favoritesStatus = findViewById(R.id.favoritesStatus);
 
         preferences = getSharedPreferences("ghostwave_data", MODE_PRIVATE);
-        favorites.addAll(preferences.getStringSet("favorites", new HashSet<>()));
+        favorites.addAll(
+                preferences.getStringSet("favorites", new HashSet<>())
+        );
 
         Button nextMusic = findViewById(R.id.nextMusic);
         Button previousMusic = findViewById(R.id.previousMusic);
+        Button backToLibrary = findViewById(R.id.backToLibrary);
 
         playPause.setOnClickListener(v -> togglePlayback());
+        miniPlayPause.setOnClickListener(v -> togglePlayback());
+
         nextMusic.setOnClickListener(v -> changeSong(1));
         previousMusic.setOnClickListener(v -> changeSong(-1));
 
+        backToLibrary.setOnClickListener(v -> showLibrary());
+
+        miniPlayer.setOnClickListener(v -> showPlayer());
+
         musicList.setOnItemClickListener((parent, view, position, id) -> {
-            if (showingFavorites) {
-                String selected = visibleSongs.get(position).toString();
-                currentSong = songs.indexOf(visibleSongs.get(position));
-            } else {
-                currentSong = songs.indexOf(visibleSongs.get(position));
-            }
+            currentSong = songs.indexOf(visibleSongs.get(position));
 
             if (currentSong >= 0) {
                 playSong();
@@ -89,10 +110,12 @@ public class MainActivity extends Activity {
 
         searchMusic.addTextChangedListener(new android.text.TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void beforeTextChanged(
+                    CharSequence s, int start, int count, int after) {}
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            public void onTextChanged(
+                    CharSequence s, int start, int before, int count) {
                 filterSongs(s.toString());
             }
 
@@ -103,12 +126,44 @@ public class MainActivity extends Activity {
         favoritesStatus.setOnClickListener(v -> {
             showingFavorites = !showingFavorites;
             updateSongList(searchMusic.getText().toString());
+
             favoritesStatus.setText(showingFavorites
                     ? "♥ MOSTRANDO FAVORITOS · TOCA PARA VER TODAS"
                     : "♥ MIS FAVORITOS · TOCA PARA VER");
         });
 
         checkAudioPermission();
+    }
+
+    private void showPlayer() {
+        libraryScreen.setVisibility(View.GONE);
+        playerScreen.setVisibility(View.VISIBLE);
+    }
+
+    private void showLibrary() {
+        playerScreen.setVisibility(View.GONE);
+        libraryScreen.setVisibility(View.VISIBLE);
+    }
+
+    private void updateMiniPlayer() {
+        if (currentSong < 0 || currentSong >= songNames.size()) return;
+
+        String[] parts = songNames.get(currentSong).split("\n", 2);
+
+        miniSongTitle.setText(parts[0]);
+        miniSongArtist.setText(
+                parts.length > 1 ? parts[1] : "Artista desconocido"
+        );
+
+        miniPlayer.setVisibility(View.VISIBLE);
+        updatePlaybackButtons();
+    }
+
+    private void updatePlaybackButtons() {
+        boolean playing = player != null && player.isPlaying();
+
+        playPause.setText(playing ? "Ⅱ" : "▶");
+        miniPlayPause.setText(playing ? "Ⅱ" : "▶");
     }
 
     private void checkAudioPermission() {
@@ -124,21 +179,34 @@ public class MainActivity extends Activity {
         if (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) {
             loadMusicLibrary();
         } else {
-            musicStatus.setText("Solicitando permiso para acceder a tu música...");
-            requestPermissions(new String[]{permission}, AUDIO_PERMISSION);
+            musicStatus.setText(
+                    "Solicitando permiso para acceder a tu música..."
+            );
+            requestPermissions(
+                    new String[]{permission}, AUDIO_PERMISSION
+            );
         }
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    public void onRequestPermissionsResult(
+            int requestCode, String[] permissions, int[] grantResults) {
+
+        super.onRequestPermissionsResult(
+                requestCode, permissions, grantResults
+        );
 
         if (requestCode == AUDIO_PERMISSION) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 loadMusicLibrary();
             } else {
                 musicStatus.setText("No se concedió acceso a la música.");
-                Toast.makeText(this, "Activa el permiso Música y audio en Ajustes.", Toast.LENGTH_LONG).show();
+                Toast.makeText(
+                        this,
+                        "Activa el permiso Música y audio en Ajustes.",
+                        Toast.LENGTH_LONG
+                ).show();
             }
         }
     }
@@ -162,21 +230,32 @@ public class MainActivity extends Activity {
                 collection, projection, selection, null, sortOrder)) {
 
             if (cursor != null) {
-                int idColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media._ID);
-                int titleColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE);
-                int artistColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST);
+                int idColumn = cursor.getColumnIndexOrThrow(
+                        MediaStore.Audio.Media._ID
+                );
+                int titleColumn = cursor.getColumnIndexOrThrow(
+                        MediaStore.Audio.Media.TITLE
+                );
+                int artistColumn = cursor.getColumnIndexOrThrow(
+                        MediaStore.Audio.Media.ARTIST
+                );
 
                 while (cursor.moveToNext()) {
                     long id = cursor.getLong(idColumn);
                     String title = cursor.getString(titleColumn);
                     String artist = cursor.getString(artistColumn);
 
-                    if (title == null || title.trim().isEmpty()) title = "Canción desconocida";
-                    if (artist == null || artist.trim().isEmpty() || artist.equals("<unknown>")) {
+                    if (title == null || title.trim().isEmpty()) {
+                        title = "Canción desconocida";
+                    }
+
+                    if (artist == null || artist.trim().isEmpty()
+                            || artist.equals("<unknown>")) {
                         artist = "Artista desconocido";
                     }
 
                     Uri songUri = ContentUris.withAppendedId(collection, id);
+
                     songs.add(songUri);
                     songNames.add(title + "\n" + artist);
                 }
@@ -205,7 +284,8 @@ public class MainActivity extends Activity {
             String name = songNames.get(i);
 
             boolean matchesSearch = name.toLowerCase().contains(search);
-            boolean matchesFavorite = !showingFavorites || favorites.contains(uri.toString());
+            boolean matchesFavorite = !showingFavorites
+                    || favorites.contains(uri.toString());
 
             if (matchesSearch && matchesFavorite) {
                 visibleSongs.add(uri);
@@ -214,37 +294,56 @@ public class MainActivity extends Activity {
         }
 
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(
-                this, android.R.layout.simple_list_item_1, visibleNames) {
+                this,
+                android.R.layout.simple_list_item_1,
+                visibleNames
+        ) {
             @Override
-            public View getView(int position, View convertView, ViewGroup parent) {
-                TextView item = (TextView) super.getView(position, convertView, parent);
+            public View getView(
+                    int position, View convertView, ViewGroup parent) {
+
+                TextView item = (TextView) super.getView(
+                        position, convertView, parent
+                );
+
                 item.setTextColor(Color.WHITE);
                 item.setTextSize(15);
                 item.setPadding(16, 18, 16, 18);
+
                 return item;
             }
         };
 
         musicList.setAdapter(adapter);
 
-        favoritesStatus.setText("♥ MIS FAVORITOS (" + favorites.size() + ") · TOCA PARA VER");
+        favoritesStatus.setText(
+                "♥ MIS FAVORITOS (" + favorites.size() + ") · TOCA PARA VER"
+        );
 
         if (visibleSongs.isEmpty()) {
             musicStatus.setText(showingFavorites
                     ? "Todavía no tienes favoritos."
                     : "No se encontraron canciones.");
         } else {
-            musicStatus.setText(visibleSongs.size() + " canciones disponibles 🎵");
+            musicStatus.setText(
+                    visibleSongs.size() + " canciones disponibles 🎵"
+            );
         }
     }
 
     private void playSong() {
-        if (songs.isEmpty() || currentSong < 0 || currentSong >= songs.size()) return;
+        if (songs.isEmpty()
+                || currentSong < 0
+                || currentSong >= songs.size()) return;
 
         releasePlayer();
 
+        showPlayer();
+
         selectedSong.setText(songNames.get(currentSong));
         musicStatus.setText("Cargando música...");
+
+        updateMiniPlayer();
 
         try {
             player = new MediaPlayer();
@@ -252,22 +351,25 @@ public class MainActivity extends Activity {
 
             player.setOnPreparedListener(mp -> {
                 mp.start();
-                playPause.setText("Ⅱ");
                 musicStatus.setText("Reproduciendo ahora 🎵");
+                updatePlaybackButtons();
             });
 
             player.setOnCompletionListener(mp -> changeSong(1));
 
             player.setOnErrorListener((mp, what, extra) -> {
-                musicStatus.setText("No se pudo reproducir esta canción.");
-                playPause.setText("▶");
+                musicStatus.setText(
+                        "No se pudo reproducir esta canción."
+                );
+                updatePlaybackButtons();
                 return true;
             });
 
             player.prepareAsync();
+
         } catch (IOException | IllegalArgumentException e) {
             musicStatus.setText("Error al abrir la canción.");
-            playPause.setText("▶");
+            updatePlaybackButtons();
             releasePlayer();
         }
     }
@@ -275,29 +377,37 @@ public class MainActivity extends Activity {
     private void togglePlayback() {
         if (player == null) {
             if (!songs.isEmpty()) {
-                if (currentSong < 0 || currentSong >= songs.size()) currentSong = 0;
+                if (currentSong < 0 || currentSong >= songs.size()) {
+                    currentSong = 0;
+                }
                 playSong();
             } else {
-                Toast.makeText(this, "No hay canciones para reproducir.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(
+                        this,
+                        "No hay canciones para reproducir.",
+                        Toast.LENGTH_SHORT
+                ).show();
             }
             return;
         }
 
         if (player.isPlaying()) {
             player.pause();
-            playPause.setText("▶");
             musicStatus.setText("En pausa");
         } else {
             player.start();
-            playPause.setText("Ⅱ");
             musicStatus.setText("Reproduciendo ahora 🎵");
         }
+
+        updatePlaybackButtons();
     }
 
     private void changeSong(int direction) {
         if (songs.isEmpty()) return;
 
-        currentSong = (currentSong + direction + songs.size()) % songs.size();
+        currentSong = (currentSong + direction + songs.size())
+                % songs.size();
+
         playSong();
     }
 
@@ -305,6 +415,15 @@ public class MainActivity extends Activity {
         if (player != null) {
             player.release();
             player = null;
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (playerScreen.getVisibility() == View.VISIBLE) {
+            showLibrary();
+        } else {
+            super.onBackPressed();
         }
     }
 
