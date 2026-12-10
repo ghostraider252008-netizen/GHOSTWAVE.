@@ -1,11 +1,12 @@
 <resources>
-    <color name="black">#080811</color>
-    <color name="background">#0B0B16</color>
-    <color name="surface">#17172A</color>
-    <color name="purple">#9B5DE5</color>
-    <color name="blue">#00BBF9</color>
-    <color name="pink">#F15BB5</color>
-    <color name="orange">#F8961E</color>
+    <color name="black">#050505</color>
+    <color name="background">#080808</color>
+    <color name="surface">#151515</color>
+    <color name="purple">#FF1744</color>
+    <color name="blue">#FF1744</color>
+    <color name="pink">#FF4569</color>
+    <color name="orange">#FF5252</color>
+    <color name="red">#FF1744</color>
     <color name="white">#FFFFFF</color>
-    <color name="gray">#A1A1B5</color>
+    <color name="gray">#929292</color>
 </resources>

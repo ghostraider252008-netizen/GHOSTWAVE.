@@ -10,42 +10,75 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- ENCABEZADO -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="GHOSTWAVE"
-            android:textColor="@color/white"
-            android:textSize="30sp"
-            android:textStyle="bold"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="MUSIC BEYOND LIMITS."
-            android:textColor="@color/purple"
-            android:textSize="12sp"/>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="GHOSTWAVE"
+                    android:textColor="@color/white"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="MUSIC BEYOND LIMITS."
+                    android:textColor="@color/red"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.15"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:gravity="center"
+                android:text="♫"
+                android:textColor="@color/red"
+                android:textSize="28sp"
+                android:background="@drawable/bg_card"/>
+
+        </LinearLayout>
+
+        <!-- BUSCADOR -->
         <EditText
             android:id="@+id/searchMusic"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="25dp"
-            android:hint="Buscar canciones..."
+            android:layout_height="54dp"
+            android:layout_marginTop="28dp"
+            android:hint="⌕   Buscar canciones o artistas..."
             android:textColor="@color/white"
             android:textColorHint="@color/gray"
             android:singleLine="true"
-            android:padding="12dp"
-            android:backgroundTint="@color/purple"/>
+            android:padding="16dp"
+            android:background="@drawable/bg_search"/>
 
+        <!-- BIENVENIDA -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="30dp"
-            android:text="REPRODUCTOR"
-            android:textColor="@color/white"
-            android:textSize="22sp"
-            android:textStyle="bold"/>
+            android:text="TU MÚSICA. TU UNIVERSO."
+            android:textColor="@color/gray"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.12"/>
 
+        <!-- REPRODUCTOR -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -53,22 +86,36 @@
             android:orientation="vertical"
             android:gravity="center"
             android:padding="22dp"
-            android:background="@color/surface">
+            android:background="@drawable/bg_card">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🎧"
-                android:textSize="65sp"/>
+                android:text="NOW PLAYING"
+                android:textColor="@color/red"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:letterSpacing="0.18"/>
+
+            <TextView
+                android:layout_width="170dp"
+                android:layout_height="170dp"
+                android:layout_marginTop="22dp"
+                android:gravity="center"
+                android:text="♫"
+                android:textColor="@color/red"
+                android:textSize="85sp"
+                android:background="@drawable/bg_cover"/>
 
             <TextView
                 android:id="@+id/selectedSong"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="22dp"
                 android:text="Ninguna canción seleccionada"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="19sp"
                 android:textStyle="bold"
                 android:gravity="center"/>
 
@@ -76,84 +123,121 @@
                 android:id="@+id/musicStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="9dp"
                 android:text="Tu música. Tu mundo."
                 android:textColor="@color/gray"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:gravity="center"/>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
-                android:text="MI BIBLIOTECA 🎵"
-                android:textColor="@color/white"
-                android:textSize="20sp"
-                android:textStyle="bold"/>
-
-            <ListView
-                android:id="@+id/musicList"
-                android:layout_width="match_parent"
-                android:layout_height="220dp"
-                android:layout_marginTop="10dp"
-                android:background="@color/background"
-                android:divider="#333344"
-                android:dividerHeight="1dp"/>
-
-
-
+            <!-- CONTROLES -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="25dp"
                 android:gravity="center"
                 android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/previousMusic"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="65dp"
+                    android:layout_height="52dp"
                     android:text="|◀"
                     android:textColor="@color/white"
-                    android:backgroundTint="@color/purple"/>
+                    android:textSize="17sp"
+                    android:background="@drawable/bg_button_secondary"/>
 
                 <Button
                     android:id="@+id/playPause"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginEnd="12dp"
+                    android:layout_width="76dp"
+                    android:layout_height="58dp"
+                    android:layout_marginStart="18dp"
+                    android:layout_marginEnd="18dp"
                     android:text="▶"
                     android:textColor="@color/white"
-                    android:backgroundTint="@color/purple"/>
+                    android:textSize="23sp"
+                    android:background="@drawable/bg_button"/>
 
                 <Button
                     android:id="@+id/nextMusic"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="65dp"
+                    android:layout_height="52dp"
                     android:text="▶|"
                     android:textColor="@color/white"
-                    android:backgroundTint="@color/purple"/>
+                    android:textSize="17sp"
+                    android:background="@drawable/bg_button_secondary"/>
+
             </LinearLayout>
+
         </LinearLayout>
 
+        <!-- BIBLIOTECA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="MI BIBLIOTECA"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="♫ MUSIC"
+                android:textColor="@color/red"
+                android:textSize="11sp"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <ListView
+            android:id="@+id/musicList"
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:layout_marginTop="14dp"
+            android:padding="5dp"
+            android:background="@drawable/bg_card"
+            android:divider="#29232A"
+            android:dividerHeight="1dp"/>
+
+        <!-- FAVORITOS -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="30dp"
-            android:text="TUS FAVORITOS ❤️"
+            android:text="TUS FAVORITOS"
             android:textColor="@color/white"
-            android:textSize="21sp"
+            android:textSize="20sp"
             android:textStyle="bold"/>
 
         <TextView
             android:id="@+id/favoritesStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="18dp"
-            android:text="Aquí aparecerán tus canciones favoritas."
+            android:layout_marginTop="12dp"
+            android:padding="20dp"
+            android:text="♡   Aquí aparecerán tus canciones favoritas."
             android:textColor="@color/gray"
-            android:textSize="14sp"/>
+            android:textSize="14sp"
+            android:background="@drawable/bg_card"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="35dp"
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:text="GHOSTWAVE • MUSIC BEYOND LIMITS"
+            android:textColor="@color/gray"
+            android:textSize="10sp"
+            android:letterSpacing="0.12"/>
 
     </LinearLayout>
 </ScrollView>
