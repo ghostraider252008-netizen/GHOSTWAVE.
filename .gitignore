@@ -3,3 +3,9 @@
 local.properties
 *.iml
 .idea/
+
+# Seguridad GHOSTWAVE
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
